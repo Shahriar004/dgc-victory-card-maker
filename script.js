@@ -154,7 +154,7 @@ function hero(){ const c=$('#heroArt').getContext('2d'); const g=c.createLinearG
   sun(c,320,320,200); memorial(c,320,600,420,'#f7f3e8'); flag(c,40,50,190); c.fillStyle='#fff'; c.textAlign='center'; c.font="800 40px 'Noto Serif Bengali'"; c.fillText('১৬ ডিসেম্বর',320,640); }
 
 hero(); buildFields(); $('#greet').value=DEF_GREET; S.noPhoto=true; photoUI(); cnt(); hero(); fonts().then(()=>{draw();hero();}); draw();
-const CONTACT_EMAIL='physicsdgc2020@gmail.com'; // এখানে কলেজের যাচাইকৃত ইমেইল দিন
+const CONTACT_EMAIL=''; // এখানে কলেজের যাচাইকৃত ইমেইল দিন
 if(CONTACT_EMAIL){const a=$('#mail');a.href='mailto:'+CONTACT_EMAIL;a.textContent=CONTACT_EMAIL;$('#mailRow').hidden=false;}
 
 /* ---------- ভিজিটর ও ডাউনলোড গণনা ---------- */
