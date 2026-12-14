@@ -140,7 +140,7 @@ $('#dl').onclick=async()=>{ const need={name:'পূর্ণ নাম',desig:'
   if(miss.length) return say('ডাউনলোডের আগে দিন: '+miss.join(', ')+'।');
   if(!S.img&&!S.noPhoto) return say('ছবি আপলোড করুন, অথবা "ছবি ছাড়া" বাছাই করুন।');
   await fonts(); S.exporting=true; render(ctx);
-  cv.toBlob(b=>{ if(!b) return say('ছবি তৈরি করা যায়নি, আবার চেষ্টা করুন।');
+  cv.toBlob(b=>{ if(!b) return say('ছবি তৈরি করা যায়নি, আবার চেষ্টা করুন।'); countDownload();
     const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), url=URL.createObjectURL(b);
     if(ios){ $('#saveImg').src=url; $('#saveDlg').showModal(); window._blob=b; return say('ছবিটি চেপে ধরে "Add to Photos" দিন।',true); }
     const a=document.createElement('a'); a.href=url; a.download='DGC-Victory-Card-2026.png'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),8000); say('কার্ড ডাউনলোড হয়েছে।',true); },'image/png'); S.exporting=false; draw(); };
@@ -154,5 +154,16 @@ function hero(){ const c=$('#heroArt').getContext('2d'); const g=c.createLinearG
   sun(c,320,320,200); memorial(c,320,600,420,'#f7f3e8'); flag(c,40,50,190); c.fillStyle='#fff'; c.textAlign='center'; c.font="800 40px 'Noto Serif Bengali'"; c.fillText('১৬ ডিসেম্বর',320,640); }
 
 hero(); buildFields(); $('#greet').value=DEF_GREET; S.noPhoto=true; photoUI(); cnt(); hero(); fonts().then(()=>{draw();hero();}); draw();
-const CONTACT_EMAIL=''; // এখানে কলেজের যাচাইকৃত ইমেইল দিন
+const CONTACT_EMAIL='physicsdgc2020@gmail.com'; // এখানে কলেজের যাচাইকৃত ইমেইল দিন
 if(CONTACT_EMAIL){const a=$('#mail');a.href='mailto:'+CONTACT_EMAIL;a.textContent=CONTACT_EMAIL;$('#mailRow').hidden=false;}
+
+/* ---------- ভিজিটর ও ডাউনলোড গণনা ---------- */
+const CNT_NS='dgc-victory-card-2026';            // নিজের মতো একটি অনন্য নাম দিন
+const CNT_API='https://abacus.jasoncameron.dev';
+async function cntCall(action,key){ try{ const r=await fetch(`${CNT_API}/${action}/${CNT_NS}/${key}`); if(r.status===404) return 0; if(!r.ok) return null; const j=await r.json(); return typeof j.value==='number'?j.value:null; }catch(e){ return null; } }
+function cntShow(id,v){ $(id).textContent = v==null ? '—' : bn(v); }
+async function countDownload(){ const v=await cntCall('hit','downloads'); if(v!=null) cntShow('#dCount',v); }
+(async()=>{ let seen=false; try{ seen=localStorage.getItem('dgc_visited')==='1'; }catch(e){}
+  const v=await cntCall(seen?'get':'hit','visits');
+  if(!seen&&v!=null){ try{ localStorage.setItem('dgc_visited','1'); }catch(e){} }
+  cntShow('#vCount',v); cntShow('#dCount',await cntCall('get','downloads')); })();
