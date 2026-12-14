@@ -86,3 +86,8 @@ dialog{border:2px solid var(--ink);border-radius:16px;padding:24px;width:min(92v
 .cats button:hover{transform:translate(3px,3px) rotate(0)}
 @media(max-width:900px){.about-grid article,.cats button{transform:none!important}}
 .c-left img{width:104px;height:104px;object-fit:contain;background:#fff;border:3px solid var(--brass);border-radius:50%;padding:8px;margin-bottom:14px;align-self:flex-start}
+
+/* visitor + download counter */
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:22px}.foot-bottom .copy{margin:0}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:.92rem;color:#d8d2c0}.stats b{color:#f0c24b;font-size:1.05rem}
+@media(max-width:600px){.foot-bottom{justify-content:center;text-align:center}.stats{margin:0 auto;justify-content:center}}
